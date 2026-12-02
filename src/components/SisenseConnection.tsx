@@ -1,0 +1,22 @@
+import type { ReactNode } from 'react';
+import {
+  type ConnectionInfo,
+  SisenseConnection as SharedSisenseConnection,
+} from '@/shared/bootstrap';
+import { useAppStore } from '@/store/app-store';
+
+/** The shared Sisense connection boundary, wired to this app's store. */
+export function SisenseConnection({
+  connection,
+  children,
+}: {
+  connection: ConnectionInfo;
+  children: ReactNode;
+}) {
+  const disconnect = useAppStore((s) => s.disconnect);
+  return (
+    <SharedSisenseConnection connection={connection} onDisconnect={disconnect}>
+      {children}
+    </SharedSisenseConnection>
+  );
+}

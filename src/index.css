@@ -1,0 +1,10 @@
+@import "./shared/ui/styles.css";
+
+/* Native controls (checkboxes, radios) follow the page's theme, not the OS. */
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
