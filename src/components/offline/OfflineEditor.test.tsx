@@ -76,6 +76,13 @@ describe('OfflineEditor', () => {
     expect(readJaql()).toEqual(pasted);
   });
 
+  it('shows the filters next to the JAQL, with no preview column', async () => {
+    await paste(JSON.stringify(pasted));
+    expect(screen.getByText('Filters')).toBeVisible();
+    expect(screen.getByLabelText('Filters JAQL')).toBeVisible();
+    expect(screen.queryByText('Preview')).not.toBeInTheDocument();
+  });
+
   it('edits members, flags and ranges into the JAQL', async () => {
     const user = await paste(JSON.stringify(pasted));
 

@@ -3,6 +3,14 @@ import { useEffect, useRef, useState } from 'react';
 import { TYPING_PAUSE_MS } from '@/components/PasteJaqlCard';
 import { parseReportJaql, type ReportJaqlDocument, serializeReportJaql } from '@/lib/report-jaql';
 import { Button } from '@/shared/ui/button';
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/shared/ui/card';
 import { Textarea } from '@/shared/ui/textarea';
 
 interface JaqlPanelProps {
@@ -94,48 +102,53 @@ export function JaqlPanel({ document, fileTitle, onEdit }: JaqlPanelProps) {
   const hasRelations = !!document.filterRelations?.length;
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-3">
-      <p className="text-sm text-muted-foreground">
-        {count} filter{count === 1 ? '' : 's'}
-        {hasRelations ? ' with AND/OR relations' : ''}, in dashboard (Report Manager) format.
-        {onEdit ? ' Edit it here or on the left.' : ' Updates as you edit.'}
-      </p>
-      <Textarea
-        aria-label="Filters JAQL"
-        value={text}
-        readOnly={!onEdit}
-        spellCheck={false}
-        className="min-h-64 flex-1 resize-none bg-muted p-3 font-mono text-xs leading-relaxed"
-        onChange={(event) => setDraft(event.target.value)}
-        onFocus={() => {
-          focused.current = true;
-        }}
-        onBlur={() => {
-          focused.current = false;
-          if (draft !== null && apply(draft)) setDraft(null);
-        }}
-      />
-      {error && (
-        <div className="flex items-start justify-between gap-2">
-          <p className="text-sm text-destructive" role="alert">
-            Not applied: {error}
-          </p>
-          <Button type="button" variant="ghost" size="sm" onClick={discard}>
-            <Undo2 aria-hidden="true" />
-            Discard edits
+    <Card className="h-full min-h-0">
+      <CardHeader>
+        <CardTitle>JAQL</CardTitle>
+        <CardDescription className="col-span-2">
+          {count} filter{count === 1 ? '' : 's'}
+          {hasRelations ? ' with AND/OR relations' : ''}, in dashboard (Report Manager) format.
+          {onEdit ? ' Edit it here or in the filters.' : ' Updates as you edit.'}
+        </CardDescription>
+        <CardAction className="row-span-1 flex gap-1">
+          <Button type="button" variant="outline" size="sm" onClick={copy}>
+            {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
+            {copied ? 'Copied' : 'Copy'}
           </Button>
-        </div>
-      )}
-      <div className="flex gap-2">
-        <Button type="button" variant="outline" className="flex-1" onClick={copy}>
-          {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
-          {copied ? 'Copied' : 'Copy'}
-        </Button>
-        <Button type="button" className="flex-1" onClick={download}>
-          <Download aria-hidden="true" />
-          Download JSON
-        </Button>
-      </div>
-    </div>
+          <Button type="button" size="sm" onClick={download}>
+            <Download aria-hidden="true" />
+            Download JSON
+          </Button>
+        </CardAction>
+      </CardHeader>
+      <CardContent className="flex min-h-0 flex-1 flex-col gap-3">
+        <Textarea
+          aria-label="Filters JAQL"
+          value={text}
+          readOnly={!onEdit}
+          spellCheck={false}
+          className="min-h-64 flex-1 resize-none bg-muted p-3 font-mono text-xs leading-relaxed"
+          onChange={(event) => setDraft(event.target.value)}
+          onFocus={() => {
+            focused.current = true;
+          }}
+          onBlur={() => {
+            focused.current = false;
+            if (draft !== null && apply(draft)) setDraft(null);
+          }}
+        />
+        {error && (
+          <div className="flex items-start justify-between gap-2">
+            <p className="text-sm text-destructive" role="alert">
+              Not applied: {error}
+            </p>
+            <Button type="button" variant="ghost" size="sm" onClick={discard}>
+              <Undo2 aria-hidden="true" />
+              Discard edits
+            </Button>
+          </div>
+        )}
+      </CardContent>
+    </Card>
   );
 }

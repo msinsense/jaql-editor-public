@@ -1,6 +1,7 @@
 import { JaqlPanel } from '@/components/JaqlPanel';
 import { OfflineFilterCard } from '@/components/offline/OfflineFilterCard';
 import { PasteJaqlCard } from '@/components/PasteJaqlCard';
+import { WorkspaceColumns } from '@/components/WorkspaceColumns';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/ui/card';
 import { useAppStore } from '@/store/app-store';
@@ -27,7 +28,6 @@ export function OfflineEditor() {
   }
 
   return (
-    // On desktop, fills the window height (minus main's padding) so both panels can grow.
     <div className="flex w-full flex-col gap-4 md:h-[calc(100svh-3.5rem)]">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
@@ -44,41 +44,48 @@ export function OfflineEditor() {
         </div>
       </div>
 
-      <div className="flex flex-col gap-4 md:min-h-0 md:flex-1 md:flex-row">
-        <Card className="md:min-h-0 md:w-[28rem] md:shrink-0">
-          <CardHeader>
-            <CardTitle>Filters</CardTitle>
-            <CardDescription>
-              {document.filterRelations?.length
-                ? 'AND/OR relations are kept as pasted.'
-                : 'Edit values and flags.'}
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex min-h-0 flex-1 flex-col gap-3 overflow-auto">
-            {document.filters.map((filter, index) => (
-              <OfflineFilterCard
-                key={filter.instanceid}
-                filter={filter}
-                onChange={(updated) =>
-                  setDocument({
-                    ...document,
-                    filters: document.filters.map((f, i) => (i === index ? updated : f)),
-                  })
-                }
-              />
-            ))}
-          </CardContent>
-        </Card>
-
-        <Card className="md:min-h-0 md:min-w-0 md:flex-1">
-          <CardHeader>
-            <CardTitle>JAQL</CardTitle>
-          </CardHeader>
-          <CardContent className="flex min-h-0 flex-1 flex-col">
-            <JaqlPanel document={document} fileTitle="offline" onEdit={setDocument} />
-          </CardContent>
-        </Card>
-      </div>
+      <WorkspaceColumns
+        layoutId="offline"
+        columns={[
+          {
+            id: 'filters',
+            defaultSize: '40',
+            minSize: 280,
+            content: (
+              <Card className="h-full min-h-0">
+                <CardHeader>
+                  <CardTitle>Filters</CardTitle>
+                  <CardDescription>
+                    {document.filterRelations?.length
+                      ? 'AND/OR relations are kept as pasted.'
+                      : 'Edit values and flags.'}
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="flex min-h-0 flex-1 flex-col gap-3 overflow-auto">
+                  {document.filters.map((filter, index) => (
+                    <OfflineFilterCard
+                      key={filter.instanceid}
+                      filter={filter}
+                      onChange={(updated) =>
+                        setDocument({
+                          ...document,
+                          filters: document.filters.map((f, i) => (i === index ? updated : f)),
+                        })
+                      }
+                    />
+                  ))}
+                </CardContent>
+              </Card>
+            ),
+          },
+          {
+            id: 'jaql',
+            defaultSize: '60',
+            minSize: 320,
+            content: <JaqlPanel document={document} fileTitle="offline" onEdit={setDocument} />,
+          },
+        ]}
+      />
     </div>
   );
 }

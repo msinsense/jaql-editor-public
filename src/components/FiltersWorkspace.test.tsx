@@ -141,13 +141,14 @@ describe('FiltersWorkspace', () => {
     });
   });
 
-  it('shows pasted filters with the JAQL only, no preview', () => {
+  it('shows pasted filters next to the JAQL, with no preview column', () => {
     useDashboardFilters.mockReturnValue({ isLoading: false, filters: undefined });
     useAppStore.getState().loadPastedFilters([country], []);
     render(<FiltersWorkspace />);
 
     expect(screen.getByRole('heading', { name: 'Pasted JAQL' })).toBeInTheDocument();
-    expect(screen.queryByRole('tab')).not.toBeInTheDocument();
+    expect(screen.getByTestId('filters-panel')).toBeVisible();
+    expect(screen.queryByText('Preview')).not.toBeInTheDocument();
     expect(screen.queryByTestId('dashboard')).not.toBeInTheDocument();
     expect(readJaql()).toHaveLength(1);
   });
@@ -161,18 +162,22 @@ describe('FiltersWorkspace', () => {
     expect(useAppStore.getState().step).toBe('dashboard');
   });
 
-  it('previews the dashboard with the edited filters and its own panel hidden', async () => {
-    const user = userEvent.setup();
+  it('shows the filters, the preview and the JAQL together, with no tabs', () => {
     useDashboardFilters.mockReturnValue({ isLoading: false, filters: [country], dashboardProps });
     render(<FiltersWorkspace />);
 
-    expect(screen.getByRole('tab', { name: 'Preview' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.queryByRole('tab')).not.toBeInTheDocument();
+    expect(screen.getByTestId('filters-panel')).toBeVisible();
+    expect(screen.getByTestId('dashboard')).toBeVisible();
+    expect(screen.getByLabelText('Filters JAQL')).toBeVisible();
+  });
+
+  it('previews the dashboard with the edited filters and its own panel hidden', () => {
+    useDashboardFilters.mockReturnValue({ isLoading: false, filters: [country], dashboardProps });
+    render(<FiltersWorkspace />);
+
     expect(screen.getByTestId('dashboard')).toHaveTextContent('dashboard with 1 filters');
     expect(capturedDashboard.current?.config.filtersPanel).toEqual({ visible: false });
-
-    await user.click(screen.getByRole('tab', { name: 'JAQL' }));
-    expect(screen.getByRole('tabpanel', { name: 'JAQL' })).toBeVisible();
-    expect(screen.getByTestId('dashboard')).not.toBeVisible();
   });
 
   it('takes filter changes made inside the preview', async () => {
