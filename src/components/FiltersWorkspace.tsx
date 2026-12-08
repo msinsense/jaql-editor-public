@@ -109,10 +109,10 @@ export function FiltersWorkspace() {
 
   const columns: WorkspaceColumn[] = dashboard
     ? [
-        { id: 'filters', defaultSize: '25', minSize: 280, content: filtersCard },
+        { id: 'filters', defaultSize: '16', minSize: 280, content: filtersCard },
         {
           id: 'preview',
-          defaultSize: '45',
+          defaultSize: '54',
           minSize: 400,
           content: (
             <Card className="h-full min-h-0">
