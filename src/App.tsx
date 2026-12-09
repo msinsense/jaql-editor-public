@@ -57,7 +57,7 @@ function App() {
     content = (
       <>
         <div className="flex max-w-sm flex-col items-center gap-1 text-center">
-          <h1 className="text-xl font-semibold">JAQL Render</h1>
+          <h1 className="text-xl font-semibold">JAQL Editor</h1>
           <p className="text-sm text-muted-foreground">
             Load a Sisense dashboard's filters, edit them with Compose SDK, and get the JAQL the
             Report Manager uses.

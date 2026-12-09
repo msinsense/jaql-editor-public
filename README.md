@@ -1,4 +1,4 @@
-# JAQL Render
+# JAQL Editor
 
 Connects to a Sisense instance, loads a dashboard's filters (or filter JSON
 you paste) into Compose SDK's filters panel, and shows them as the filter
@@ -13,7 +13,7 @@ signing in (no member lists or preview).
 
 ## Disclaimer: a custom, unofficial app
 
-**JAQL Render is *not* an official Sisense product, plugin or add-on.** It
+**JAQL Editor is *not* an official Sisense product, plugin or add-on.** It
 is a custom, external solution built on Sisense's public APIs and Compose SDK,
 shared as-is.
 
